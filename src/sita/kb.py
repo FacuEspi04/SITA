@@ -40,21 +40,32 @@ class BaseConocimiento:
             self.http = f"https://{host}/db/{self.db or 'neo4j'}/query/v2"
             self.transporte = f"https (Bolt no disponible: {type(exc).__name__})"
 
+    def _query_http(self, cypher: str, params: dict) -> list[dict]:
+        import requests
+        r = requests.post(self.http, auth=(self.cfg.neo4j_user, self.cfg.neo4j_password), timeout=60,
+                          json={"statement": cypher, "parameters": params},
+                          headers={"Accept": "application/json"})
+        cuerpo = r.json() if r.content else {}
+        if r.status_code >= 400 or cuerpo.get("errors"):
+            raise ErrorBase(f"Neo4j Query API {r.status_code}: {cuerpo.get('errors') or r.text[:300]}")
+        campos = cuerpo["data"]["fields"]
+        return [dict(zip(campos, fila)) for fila in cuerpo["data"]["values"]]
+
     def leer(self, nombre: str, cypher: str, **params) -> list[dict]:
         self.registro.append({"consulta": nombre, "parametros": params})
         if self.http:
-            import requests
-            r = requests.post(self.http, auth=(self.cfg.neo4j_user, self.cfg.neo4j_password), timeout=60,
-                              json={"statement": cypher, "parameters": params},
-                              headers={"Accept": "application/json"})
-            cuerpo = r.json() if r.content else {}
-            if r.status_code >= 400 or cuerpo.get("errors"):
-                raise ErrorBase(f"Neo4j Query API {r.status_code}: {cuerpo.get('errors') or r.text[:300]}")
-            campos = cuerpo["data"]["fields"]
-            return [dict(zip(campos, fila)) for fila in cuerpo["data"]["values"]]
+            return self._query_http(cypher, params)
         from neo4j import READ_ACCESS
         with self.driver.session(database=self.db, default_access_mode=READ_ACCESS) as s:
             return s.execute_read(lambda tx: [rec.data() for rec in tx.run(cypher, params)])
+
+    def escribir(self, nombre_consulta: str, cypher: str, /, **params) -> list[dict]:
+        """Escritura controlada (solo usada por ingesta/motor PG2, nunca por las plantillas de consulta del LLM)."""
+        if self.http:
+            return self._query_http(cypher, params)
+        from neo4j import WRITE_ACCESS
+        with self.driver.session(database=self.db, default_access_mode=WRITE_ACCESS) as s:
+            return s.execute_write(lambda tx: [rec.data() for rec in tx.run(cypher, params)])
 
     def valor(self, nombre: str, cypher: str, **params):
         """Primer valor del primer registro (las plantillas devuelven un único mapa)."""

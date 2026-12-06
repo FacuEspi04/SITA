@@ -23,7 +23,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 
-from . import __version__
+from . import __version__, ingesta
 from .trazabilidad import auditar
 
 app = FastAPI(title="SITA — Sistema Inteligente de Trayectoria Académica", version=__version__,
@@ -36,7 +36,7 @@ log = logging.getLogger("uvicorn.error")
 # Frontend desplegado aparte (p. ej. Vercel): SITA_CORS_ORIGINS="https://sita.vercel.app,https://otro.dominio"
 _ORIGENES = [o.strip().rstrip("/") for o in os.getenv("SITA_CORS_ORIGINS", "").split(",") if o.strip()]
 if _ORIGENES:
-    app.add_middleware(CORSMiddleware, allow_origins=_ORIGENES, allow_methods=["GET", "POST"],
+    app.add_middleware(CORSMiddleware, allow_origins=_ORIGENES, allow_methods=["GET", "POST", "DELETE"],
                        allow_headers=["Content-Type"])
 
 
@@ -124,6 +124,51 @@ def salud() -> dict:
     except Exception as exc:  # noqa: BLE001
         neo = {"ok": False, "error": str(exc)[:200]}
     return {"version": __version__, "neo4j": neo, "llm": getattr(o.llm, "nombre", "?")}
+
+
+@app.get("/catalogo")
+def ver_catalogo() -> dict:
+    """Devuelve asignaturas (Plan 2023), períodos disponibles y lista de estudiantes en Neo4j."""
+    return ingesta.obtener_catalogo_completo(orq().kb)
+
+
+@app.get("/estudiantes/{legajo}")
+def ver_estudiante(legajo: str) -> dict:
+    try:
+        return ingesta.obtener_estudiante(orq().kb, legajo)
+    except ingesta.EstudianteNoEncontradoError as exc:
+        raise HTTPException(404, str(exc)) from exc
+
+
+@app.post("/estudiantes")
+def cargar_estudiante(datos: ingesta.EstudianteIn) -> dict:
+    """Carga o actualiza un estudiante, ejecuta las reglas M1–M4 en Neo4j y refresca el catálogo."""
+    o = orq()
+    try:
+        resumen = ingesta.guardar_y_evaluar(o.kb, datos)
+    except ingesta.EstudianteProtegidoError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except ingesta.DatoInvalidoError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    o.refrescar_estudiante(datos.legajo)
+    log.info("SITA: estudiante %s (%s) cargado y evaluado en Neo4j", datos.legajo, datos.nombre)
+    return resumen
+
+
+@app.delete("/estudiantes/{legajo}")
+def borrar_estudiante(legajo: str) -> dict:
+    o = orq()
+    try:
+        ingesta.eliminar_estudiante(o.kb, legajo)
+    except ingesta.EstudianteProtegidoError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except ingesta.EstudianteNoEncontradoError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except ingesta.DatoInvalidoError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    o.refrescar_estudiante(legajo)
+    log.info("SITA: estudiante %s eliminado de Neo4j", legajo)
+    return {"ok": True, "legajo": legajo}
 
 
 _WEB = Path(__file__).parent / "web" / "index.html"

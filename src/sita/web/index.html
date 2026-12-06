@@ -184,6 +184,168 @@
   #enviar.detener { background: var(--ink); color: var(--bg); }
   #enviar:not(:disabled):hover { filter: brightness(1.1); }
   .aviso { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 8px; }
+
+  /* ---------- botones barra superior y bienvenida estudiantes ---------- */
+  .acciones-hdr { display: flex; align-items: center; gap: 8px; }
+  .btn-cargar {
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent); border-radius: 999px; padding: 6px 14px; font-size: 13.5px;
+    font-weight: 500; cursor: pointer;
+  }
+  .btn-cargar:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  @media (max-width: 600px) { .btn-cargar .largo { display: none; } }
+
+  .panel-est {
+    margin-top: 18px; border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 16px; background: var(--bg-soft); text-align: left;
+  }
+  .panel-est-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .panel-est h3 { margin: 0 0 2px; font-size: 14.5px; }
+  .panel-est p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .btn-primario {
+    border: 0; border-radius: 10px; padding: 8px 14px; background: var(--accent);
+    color: var(--accent-ink); font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  }
+  .btn-primario:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-primario:disabled { opacity: .5; cursor: default; }
+  .btn-sec {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft);
+    border-radius: 8px; padding: 5px 10px; font-size: 12.5px; cursor: pointer;
+  }
+  .btn-sec:hover:not(:disabled) { background: var(--bg-hover); color: var(--ink); }
+  .btn-peligro { color: var(--err); border-color: color-mix(in srgb, var(--err) 35%, transparent); }
+
+  .lista-est { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .est-pill {
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
+    background: var(--bg); border-radius: 999px; padding: 3px 10px; font-size: 12.5px;
+  }
+  .est-pill button {
+    border: 0; background: transparent; cursor: pointer; padding: 0 3px; font-size: 12px; color: var(--accent);
+  }
+  .est-pill button:hover { text-decoration: underline; }
+  .est-pill .lock { font-size: 11px; color: var(--ink-faint); }
+
+  /* ---------- modal de carga de estudiante ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 17, 21, .55); z-index: 50;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal {
+    background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 18px; width: min(920px, 100%); max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.28);
+  }
+  .modal-hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; border-bottom: 1px solid var(--line); flex: 0 0 auto;
+  }
+  .modal-hdr h2 { margin: 0; font-size: 18px; }
+  .modal-cerrar {
+    border: 0; background: transparent; font-size: 20px; line-height: 1; cursor: pointer;
+    color: var(--ink-soft); padding: 4px 8px; border-radius: 8px;
+  }
+  .modal-cerrar:hover { background: var(--bg-soft); color: var(--ink); }
+  .modal-body { padding: 16px 20px; overflow-y: auto; flex: 1 1 auto; }
+  .modal-ftr {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 12px 20px; border-top: 1px solid var(--line); background: var(--bg-soft); flex: 0 0 auto;
+  }
+
+  .seccion-form { margin-bottom: 18px; }
+  .seccion-form h3 { margin: 0 0 10px; font-size: 14.5px; color: var(--ink); }
+  .grid-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) { .grid-form { grid-template-columns: 1fr; } }
+  .campo { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+  .campo label { color: var(--ink-soft); font-weight: 500; }
+  .campo input, .campo select {
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--ink); font: inherit; font-size: 13.5px;
+  }
+  .campo input:disabled { opacity: .55; }
+  .check-linea { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+  .turnos-row { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+  .turno-pill {
+    display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px; font-size: 12.5px; cursor: pointer; background: var(--bg);
+  }
+  .alerta-inline {
+    margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 13px;
+    border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
+    background: color-mix(in srgb, var(--warn) 10%, transparent); color: var(--ink);
+  }
+  .alerta-inline.err {
+    border-color: color-mix(in srgb, var(--err) 45%, transparent);
+    background: color-mix(in srgb, var(--err) 10%, transparent); color: var(--err);
+  }
+
+  .barra-rapida {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--line);
+  }
+  .barra-rapida .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .barra-rapida input[type="search"] {
+    padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--ink); font: inherit; font-size: 13px; min-width: 190px;
+  }
+
+  .nivel-bloque { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  .nivel-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 8px 12px; background: var(--bg-soft); border-bottom: 1px solid var(--line);
+  }
+  .nivel-hdr strong { font-size: 13.5px; }
+  .nivel-hdr .btns { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  .mat-fila {
+    display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line);
+  }
+  .mat-fila:last-child { border-bottom: 0; }
+  .mat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .mat-info { min-width: 200px; flex: 1; }
+  .mat-info .nom { font-size: 13.5px; font-weight: 500; }
+  .mat-info .sub { font-size: 11.5px; color: var(--ink-faint); }
+  .seg-estados { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg-estados button {
+    border: 0; border-right: 1px solid var(--line); background: var(--bg); color: var(--ink-soft);
+    padding: 4px 8px; font-size: 12px; cursor: pointer;
+  }
+  .seg-estados button:last-child { border-right: 0; }
+  .seg-estados button:hover { background: var(--bg-hover); }
+  .seg-estados button.activo[data-est="pendiente"] { background: var(--bg-soft); color: var(--ink); font-weight: 600; }
+  .seg-estados button.activo[data-est="aprobada"] { background: color-mix(in srgb, var(--ok) 20%, var(--bg)); color: var(--ok); font-weight: 600; }
+  .seg-estados button.activo[data-est="regular"] { background: color-mix(in srgb, var(--accent) 20%, var(--bg)); color: var(--accent); font-weight: 600; }
+  .seg-estados button.activo[data-est="cursando"] { background: color-mix(in srgb, var(--warn) 22%, var(--bg)); color: var(--warn); font-weight: 600; }
+  .seg-estados button.activo[data-est="vencida"] { background: color-mix(in srgb, var(--err) 20%, var(--bg)); color: var(--err); font-weight: 600; }
+
+  .mat-detalles {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 10px;
+    background: var(--bg-soft); border-radius: 8px; font-size: 12px;
+  }
+  .mat-detalles label { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-soft); }
+  .mat-detalles input, .mat-detalles select {
+    padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: 12px;
+  }
+  .mat-aviso { font-size: 11.5px; color: var(--warn); }
+
+  .resumen-box {
+    border: 1px solid color-mix(in srgb, var(--ok) 40%, var(--line));
+    background: color-mix(in srgb, var(--ok) 6%, var(--bg));
+    border-radius: 12px; padding: 14px 16px; margin-top: 10px; font-size: 13.5px;
+  }
+  .resumen-box.corte {
+    border-color: color-mix(in srgb, var(--warn) 45%, var(--line));
+    background: color-mix(in srgb, var(--warn) 8%, var(--bg));
+  }
+  .resumen-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  @media (max-width: 640px) { .resumen-grid { grid-template-columns: 1fr; } }
+  .resumen-card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .resumen-card h4 { margin: 0 0 6px; font-size: 13px; }
+  .resumen-card ul { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -194,7 +356,10 @@
     SITA
     <span class="estado" id="estado"><span class="punto" id="punto"></span><span id="estado-txt">conectando…</span></span>
   </div>
-  <button class="btn-nuevo" id="nuevo" title="Empezar una conversación nueva">+ Nueva<span class="largo"> conversación</span></button>
+  <div class="acciones-hdr">
+    <button class="btn-cargar" id="abrir-carga" type="button" title="Cargar o editar un estudiante en Neo4j">+ Cargar<span class="largo"> estudiante</span></button>
+    <button class="btn-nuevo" id="nuevo" title="Empezar una conversación nueva">+ Nueva<span class="largo"> conversación</span></button>
+  </div>
 </header>
 
 <div id="scroll"><div id="chat"></div></div>
@@ -209,6 +374,97 @@
   </form>
   <div class="aviso">SITA explica lo que está en el grafo de conocimiento (Neo4j). Confirmá las decisiones importantes con el asesor académico.</div>
 </footer>
+
+<div class="modal-backdrop" id="modal-est" hidden aria-modal="true" role="dialog" aria-labelledby="modal-titulo">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2 id="modal-titulo">Cargar estudiante en Neo4j</h2>
+      <button class="modal-cerrar" id="cerrar-modal" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <div class="seccion-form">
+        <h3>1 · Datos del estudiante y contexto</h3>
+        <div class="grid-form">
+          <div class="campo">
+            <label for="f-legajo">Legajo (4 a 10 dígitos)</label>
+            <input id="f-legajo" type="text" inputmode="numeric" placeholder="Ej.: 49100" maxlength="10">
+          </div>
+          <div class="campo">
+            <label for="f-nombre">Nombre y apellido</label>
+            <input id="f-nombre" type="text" placeholder="Ej.: Camila Rodríguez" maxlength="120">
+          </div>
+          <div class="campo">
+            <label for="f-ingreso">Año de ingreso</label>
+            <input id="f-ingreso" type="number" min="1990" max="2030" value="2024">
+          </div>
+          <div class="campo">
+            <label for="f-periodo">Período a planificar</label>
+            <select id="f-periodo"></select>
+          </div>
+          <div class="campo">
+            <label for="f-horas">Horas de trabajo semanales</label>
+            <input id="f-horas" type="number" min="0" max="80" step="1" value="20">
+            <label class="check-linea"><input type="checkbox" id="f-sin-horas"> No declarar (simular corte M2)</label>
+          </div>
+          <div class="campo">
+            <label>Turnos disponibles</label>
+            <div class="turnos-row">
+              <label class="turno-pill"><input type="checkbox" name="turno" value="mañana"> Mañana</label>
+              <label class="turno-pill"><input type="checkbox" name="turno" value="tarde" checked> Tarde</label>
+              <label class="turno-pill"><input type="checkbox" name="turno" value="noche" checked> Noche</label>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="f-tope">Tope de materias (opcional)</label>
+            <input id="f-tope" type="number" min="1" max="15" placeholder="Sin tope">
+          </div>
+          <div class="campo">
+            <label for="f-promedio">Promedio (opcional)</label>
+            <input id="f-promedio" type="number" min="1" max="10" step="0.1" placeholder="Auto según notas">
+          </div>
+          <div class="campo">
+            <label for="f-fecha-act">Actualización de historia</label>
+            <input id="f-fecha-act" type="date" disabled>
+            <label class="check-linea"><input type="checkbox" id="f-al-dia" checked> Historia al día (fecha del período)</label>
+          </div>
+        </div>
+        <div id="aviso-form" class="alerta-inline" hidden></div>
+      </div>
+
+      <div class="seccion-form">
+        <h3>2 · Historia académica (Plan ISI-2023)</h3>
+        <div class="barra-rapida">
+          <div class="btns">
+            <button type="button" class="btn-sec" data-hasta="1" data-est="aprobada">1.º año aprobado</button>
+            <button type="button" class="btn-sec" data-hasta="2" data-est="aprobada">1.º y 2.º aprobados</button>
+            <button type="button" class="btn-sec" data-hasta="3" data-est="aprobada">1.º a 3.º aprobados</button>
+            <button type="button" class="btn-sec" data-hasta="4" data-est="aprobada">1.º a 4.º aprobados</button>
+            <button type="button" class="btn-sec" id="btn-limpiar-mat">Limpiar todas</button>
+          </div>
+          <input type="search" id="buscar-mat" placeholder="Filtrar materia o sigla…">
+        </div>
+        <div id="cont-niveles"></div>
+      </div>
+
+      <details class="seccion-form" id="det-extras">
+        <summary style="cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ink-soft)">Opciones avanzadas (intereses de afinidad P-02)</summary>
+        <div style="margin-top:8px">
+          <p style="font-size:12.5px;color:var(--ink-faint);margin:0 0 8px">Marcá materias en las que el estudiante tenga interés particular para priorizarlas en M4:</p>
+          <div id="cont-intereses" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        </div>
+      </details>
+
+      <div id="resumen-guardado" hidden></div>
+    </div>
+    <div class="modal-ftr">
+      <div style="font-size:12.5px;color:var(--ink-soft)" id="conteo-mat">0 aprobadas · 0 regulares · 0 cursando</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn-sec" id="btn-cancelar-modal" type="button">Cerrar</button>
+        <button class="btn-primario" id="btn-guardar-est" type="button">Guardar y evaluar en Neo4j</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="config.js"></script>
 <script>
@@ -226,6 +482,9 @@ const chat = $("chat"), scroll = $("scroll"), form = $("form"), entrada = $("ent
 let sesion = nuevaSesion();
 let ocupado = false;
 let enCurso = null;   // { ctrl, detenida } de la consulta que se está procesando
+let catalogo = { asignaturas: [], periodos: [], estudiantes: [] };
+let materiasForm = {};   // codigo -> { estado, nota, modalidad, fecha_aprobacion, fecha_obtencion, fecha_vencimiento, final_rendido }
+let interesesForm = new Set();
 
 function nuevaSesion() { return "web-" + Math.random().toString(36).slice(2, 10); }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -247,7 +506,55 @@ function bienvenida() {
     g.appendChild(c);
   }
   b.appendChild(g);
+
+  const panel = el("div", "panel-est");
+  panel.innerHTML = `
+    <div class="panel-est-top">
+      <div>
+        <h3>Estudiantes en Neo4j</h3>
+        <p>Cargá un legajo nuevo con sus materias aprobadas, regulares y cursando para evaluarlo con las reglas M1–M4.</p>
+      </div>
+      <button type="button" class="btn-primario" id="btn-bienvenida-cargar">+ Cargar estudiante</button>
+    </div>
+    <div class="lista-est" id="lista-est-bienvenida"></div>`;
+  b.appendChild(panel);
   chat.appendChild(b);
+  $("btn-bienvenida-cargar").onclick = () => abrirModalEstudiante();
+  renderListaEstudiantesBienvenida();
+}
+
+function renderListaEstudiantesBienvenida() {
+  const cont = $("lista-est-bienvenida");
+  if (!cont) return;
+  cont.innerHTML = "";
+  const ests = catalogo.estudiantes || [];
+  if (!ests.length) {
+    cont.innerHTML = `<span style="font-size:12.5px;color:var(--ink-faint)">Cargando lista de estudiantes…</span>`;
+    return;
+  }
+  for (const e of ests) {
+    const pill = el("span", "est-pill");
+    const estadoTxt = e.corte_en ? ` · corte ${esc(e.corte_en)}` : "";
+    pill.innerHTML = `<span><strong>${esc(e.legajo)}</strong> ${esc(e.nombre)}${estadoTxt}</span>`;
+    const bPreg = el("button", "", "Consultar");
+    bPreg.type = "button";
+    bPreg.onclick = () => preguntar(`Soy ${e.nombre}, legajo ${e.legajo}. ¿Qué materias puedo cursar, tengo riesgo de atraso y qué me conviene cursar?`);
+    pill.appendChild(bPreg);
+    if (e.protegido) {
+      pill.appendChild(el("span", "lock", "🔒 base"));
+    } else {
+      const bEd = el("button", "", "Editar");
+      bEd.type = "button";
+      bEd.onclick = () => editarEstudiante(e.legajo);
+      const bDel = el("button", "", "×");
+      bDel.type = "button";
+      bDel.title = "Eliminar estudiante";
+      bDel.style.color = "var(--err)";
+      bDel.onclick = () => borrarEstudianteUI(e.legajo, e.nombre);
+      pill.append(bEd, bDel);
+    }
+    cont.appendChild(pill);
+  }
 }
 
 /* ---------- envío ---------- */
@@ -443,13 +750,420 @@ form.addEventListener("submit", e => {
 });
 $("nuevo").onclick = () => { if (ocupado) return; sesion = nuevaSesion(); bienvenida(); entrada.focus(); };
 
-/* ---------- estado del backend ---------- */
-fetch(API + "/salud").then(r => r.json()).then(s => {
-  const ok = s.neo4j?.ok;
-  $("punto").className = "punto " + (ok ? "ok" : "mal");
-  $("estado-txt").textContent = ok ? `Neo4j · ${s.neo4j.estudiantes} estudiantes · ${s.llm}` : "Neo4j sin conexión";
-}).catch(() => { $("punto").className = "punto mal"; $("estado-txt").textContent = "servidor no disponible"; });
+/* ---------- carga de estudiantes en Neo4j ---------- */
+const PROTECTED_FALLBACK = new Set(["47890", "48520", "48611", "48115", "48230", "48412", "48301"]);
+function hoyISO() { return new Date().toISOString().slice(0, 10); }
+function sumarAniosISO(iso, anios) {
+  const [y, m, d] = (iso || hoyISO()).split("-").map(Number);
+  return `${y + anios}-${String(m).padStart(2, "0")}-${String(Math.min(d, 28)).padStart(2, "0")}`;
+}
 
+async function refrescarSalud() {
+  try {
+    const s = await (await fetch(API + "/salud")).json();
+    const ok = s.neo4j?.ok;
+    $("punto").className = "punto " + (ok ? "ok" : "mal");
+    $("estado-txt").textContent = ok ? `Neo4j · ${s.neo4j.estudiantes} estudiantes · ${s.llm}` : "Neo4j sin conexión";
+  } catch {
+    $("punto").className = "punto mal";
+    $("estado-txt").textContent = "servidor no disponible";
+  }
+}
+
+async function cargarCatalogo() {
+  try {
+    const r = await fetch(API + "/catalogo");
+    if (!r.ok) return;
+    catalogo = await r.json();
+    const sel = $("f-periodo");
+    const prev = sel.value;
+    sel.innerHTML = (catalogo.periodos || []).map(p =>
+      `<option value="${esc(p.id)}">${esc(p.id)} (inicio ${esc(p.fecha_inicio || "")})</option>`
+    ).join("");
+    if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+    else if (sel.options.length > 1) sel.selectedIndex = sel.options.length - 1;
+    renderListaEstudiantesBienvenida();
+    renderIntereses();
+  } catch { /* sin conexión */ }
+}
+
+function defaultRegistro(estado) {
+  const hoy = hoyISO();
+  return {
+    estado,
+    nota: 7,
+    modalidad: "examen_final",
+    fecha_aprobacion: hoy,
+    fecha_obtencion: hoy,
+    fecha_vencimiento: sumarAniosISO(hoy, 2),
+    final_rendido: false,
+  };
+}
+
+function setEstadoMateria(codigo, estado) {
+  if (!estado || estado === "pendiente") {
+    delete materiasForm[codigo];
+  } else {
+    const prev = materiasForm[codigo] || defaultRegistro(estado);
+    materiasForm[codigo] = { ...prev, estado };
+  }
+}
+
+function marcarHastaAnio(hasta, estado) {
+  for (const a of catalogo.asignaturas || []) {
+    if ((a.nivel || 0) <= hasta) setEstadoMateria(a.codigo, estado);
+  }
+  renderMaterias();
+}
+
+function marcarNivel(nivel, estado) {
+  for (const a of catalogo.asignaturas || []) {
+    if (a.nivel === nivel) setEstadoMateria(a.codigo, estado);
+  }
+  renderMaterias();
+}
+
+function renderIntereses() {
+  const cont = $("cont-intereses");
+  if (!cont) return;
+  cont.innerHTML = "";
+  for (const a of catalogo.asignaturas || []) {
+    const lbl = el("label", "turno-pill");
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = interesesForm.has(a.codigo);
+    chk.onchange = () => { if (chk.checked) interesesForm.add(a.codigo); else interesesForm.delete(a.codigo); };
+    lbl.append(chk, document.createTextNode(`${a.sigla || a.codigo} · ${a.nombre}`));
+    cont.appendChild(lbl);
+  }
+}
+
+function faltanCorrelativas(asig) {
+  const falt = [];
+  for (const c of asig.correlativas || []) {
+    const est = materiasForm[c.codigo]?.estado || "pendiente";
+    const ok = c.tipo === "aprobacion" ? est === "aprobada" : (est === "aprobada" || est === "regular");
+    if (!ok) falt.push(`${c.sigla || c.nombre} (${c.tipo === "aprobacion" ? "aprob." : "reg."})`);
+  }
+  return falt;
+}
+
+function actualizarConteoMaterias() {
+  let apr = 0, reg = 0, cur = 0;
+  for (const v of Object.values(materiasForm)) {
+    if (v.estado === "aprobada") apr++;
+    else if (v.estado === "regular") reg++;
+    else if (v.estado === "cursando") cur++;
+  }
+  $("conteo-mat").textContent = `${apr} aprobadas · ${reg} regulares · ${cur} cursando`;
+}
+
+function renderMaterias() {
+  const cont = $("cont-niveles");
+  const filtro = ($("buscar-mat").value || "").trim().toLowerCase();
+  cont.innerHTML = "";
+  const porNivel = new Map();
+  for (const a of catalogo.asignaturas || []) {
+    const txt = `${a.nombre} ${a.sigla || ""} ${a.codigo}`.toLowerCase();
+    if (filtro && !txt.includes(filtro)) continue;
+    const nv = a.nivel || 0;
+    if (!porNivel.has(nv)) porNivel.set(nv, []);
+    porNivel.get(nv).push(a);
+  }
+  for (const [nv, lista] of [...porNivel.entries()].sort((a, b) => a[0] - b[0])) {
+    const bloq = el("div", "nivel-bloque");
+    const hdr = el("div", "nivel-hdr");
+    hdr.innerHTML = `<strong>${nv}.º Año (${lista.length} materias)</strong>
+      <div class="btns">
+        <button type="button" class="btn-sec" data-nv="${nv}" data-est="aprobada">Todo ${nv}.º aprobado</button>
+        <button type="button" class="btn-sec" data-nv="${nv}" data-est="regular">Todo ${nv}.º regular</button>
+        <button type="button" class="btn-sec" data-nv="${nv}" data-est="pendiente">Limpiar ${nv}.º</button>
+      </div>`;
+    hdr.querySelectorAll("button").forEach(b => {
+      b.onclick = () => marcarNivel(Number(b.dataset.nv), b.dataset.est);
+    });
+    bloq.appendChild(hdr);
+
+    for (const a of lista) {
+      const reg = materiasForm[a.codigo];
+      const est = reg?.estado || "pendiente";
+      const fila = el("div", "mat-fila");
+      const corrTxt = (a.correlativas || []).map(c => `${c.sigla || c.nombre} (${c.tipo === "aprobacion" ? "A" : "R"})`).join(", ");
+      const top = el("div", "mat-top");
+      top.innerHTML = `<div class="mat-info">
+          <div class="nom">${esc(a.nombre)} <span style="color:var(--ink-faint);font-weight:400">· ${esc(a.sigla || a.codigo)}</span></div>
+          <div class="sub">${esc(a.dictado || "")}${corrTxt ? ` · Req: ${esc(corrTxt)}` : " · Sin correlativas"}</div>
+        </div>`;
+      const seg = el("div", "seg-estados");
+      for (const [val, label] of [["pendiente", "Pendiente"], ["aprobada", "Aprobada"], ["regular", "Regular"], ["cursando", "Cursando"], ["vencida", "Vencida"]]) {
+        const btn = el("button", est === val ? "activo" : "", label);
+        btn.type = "button";
+        btn.dataset.est = val;
+        btn.onclick = () => { setEstadoMateria(a.codigo, val); renderMaterias(); };
+        seg.appendChild(btn);
+      }
+      top.appendChild(seg);
+      fila.appendChild(top);
+
+      if (est === "aprobada") {
+        const det = el("div", "mat-detalles");
+        det.innerHTML = `
+          <label>Nota <input type="number" min="1" max="10" step="0.5" value="${esc(reg.nota ?? 7)}" style="width:62px" data-k="nota"></label>
+          <label>Modalidad <select data-k="modalidad">
+            <option value="examen_final"${reg.modalidad === "examen_final" ? " selected" : ""}>Examen final</option>
+            <option value="promocion"${reg.modalidad === "promocion" ? " selected" : ""}>Promoción</option>
+            <option value="equivalencia"${reg.modalidad === "equivalencia" ? " selected" : ""}>Equivalencia</option>
+          </select></label>
+          <label>Fecha <input type="date" value="${esc(reg.fecha_aprobacion || hoyISO())}" data-k="fecha_aprobacion"></label>`;
+        det.querySelectorAll("input,select").forEach(inp => {
+          inp.onchange = () => {
+            materiasForm[a.codigo][inp.dataset.k] = inp.dataset.k === "nota" ? Number(inp.value) : inp.value;
+          };
+        });
+        fila.appendChild(det);
+      } else if (est === "regular") {
+        const det = el("div", "mat-detalles");
+        det.innerHTML = `
+          <label>Obtención <input type="date" value="${esc(reg.fecha_obtencion || hoyISO())}" data-k="fecha_obtencion"></label>
+          <label>Vencimiento <input type="date" value="${esc(reg.fecha_vencimiento || sumarAniosISO(hoyISO(), 2))}" data-k="fecha_vencimiento"></label>
+          <label><input type="checkbox" ${reg.final_rendido ? "checked" : ""} data-k="final_rendido"> Final rendido</label>`;
+        det.querySelectorAll("input").forEach(inp => {
+          inp.onchange = () => {
+            materiasForm[a.codigo][inp.dataset.k] = inp.type === "checkbox" ? inp.checked : inp.value;
+          };
+        });
+        fila.appendChild(det);
+      }
+
+      if (est === "aprobada" || est === "regular") {
+        const falt = faltanCorrelativas(a);
+        if (falt.length) {
+          fila.appendChild(el("div", "mat-aviso", `Aviso: faltan correlativas previas (${esc(falt.join(", "))}) — puede reducir la completitud en M1.`));
+        }
+      }
+      bloq.appendChild(fila);
+    }
+    cont.appendChild(bloq);
+  }
+  actualizarConteoMaterias();
+}
+
+function validarFormularioTiempoReal() {
+  const aviso = $("aviso-form");
+  const leg = $("f-legajo").value.replace(/\D/g, "");
+  const anio = Number($("f-ingreso").value);
+  const protegido = (catalogo.estudiantes || []).some(e => e.legajo === leg && e.protegido) || PROTECTED_FALLBACK.has(leg);
+  const msgs = [];
+  if (protegido) msgs.push(`El legajo ${leg} es un caso de prueba protegido y no puede modificarse.`);
+  if (anio && anio < 2023) msgs.push("Año de ingreso anterior a 2023: M3 derivará el caso al asesor (regla E-15).");
+  aviso.hidden = msgs.length === 0;
+  aviso.className = "alerta-inline" + (protegido ? " err" : "");
+  aviso.textContent = msgs.join(" ");
+  $("btn-guardar-est").disabled = protegido;
+}
+
+async function abrirModalEstudiante(detalle = null) {
+  if (!catalogo.asignaturas.length) await cargarCatalogo();
+  $("resumen-guardado").hidden = true;
+  $("resumen-guardado").innerHTML = "";
+  $("modal-titulo").textContent = detalle ? `Editar estudiante · ${detalle.legajo}` : "Cargar estudiante en Neo4j";
+
+  $("f-legajo").value = detalle?.legajo || "";
+  $("f-legajo").disabled = !!detalle;
+  $("f-nombre").value = detalle?.nombre || "";
+  $("f-ingreso").value = detalle?.anio_ingreso || 2024;
+  if (detalle?.periodo_id) $("f-periodo").value = detalle.periodo_id;
+
+  const sinHoras = detalle ? detalle.horas_trabajo_semanales == null : false;
+  $("f-sin-horas").checked = sinHoras;
+  $("f-horas").disabled = sinHoras;
+  $("f-horas").value = sinHoras ? "" : (detalle?.horas_trabajo_semanales ?? 20);
+
+  const turnos = new Set(detalle?.turnos_disponibles?.length ? detalle.turnos_disponibles : (detalle ? [] : ["tarde", "noche"]));
+  document.querySelectorAll('input[name="turno"]').forEach(chk => { chk.checked = turnos.has(chk.value); });
+
+  $("f-tope").value = detalle?.tope_asignaturas ?? "";
+  $("f-promedio").value = detalle?.promedio_declarado ?? "";
+  $("f-al-dia").checked = !detalle?.fecha_actualizacion;
+  $("f-fecha-act").disabled = !detalle?.fecha_actualizacion;
+  $("f-fecha-act").value = detalle?.fecha_actualizacion || hoyISO();
+
+  materiasForm = {};
+  for (const m of detalle?.materias || []) {
+    materiasForm[m.codigo] = {
+      estado: m.estado,
+      nota: m.nota ?? 7,
+      modalidad: m.modalidad || "examen_final",
+      fecha_aprobacion: m.fecha_aprobacion || hoyISO(),
+      fecha_obtencion: m.fecha_obtencion || hoyISO(),
+      fecha_vencimiento: m.fecha_vencimiento || sumarAniosISO(hoyISO(), 2),
+      final_rendido: !!m.final_rendido,
+    };
+  }
+  interesesForm = new Set(detalle?.intereses || []);
+  $("buscar-mat").value = "";
+  renderMaterias();
+  renderIntereses();
+  validarFormularioTiempoReal();
+  $("modal-est").hidden = false;
+  ($("f-legajo").disabled ? $("f-nombre") : $("f-legajo")).focus();
+}
+
+async function editarEstudiante(legajo) {
+  try {
+    const r = await fetch(API + "/estudiantes/" + encodeURIComponent(legajo));
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "No se pudo cargar el estudiante.");
+    await abrirModalEstudiante(j);
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+async function borrarEstudianteUI(legajo, nombre) {
+  if (!confirm(`¿Eliminar al estudiante ${nombre} (legajo ${legajo}) de Neo4j?`)) return;
+  try {
+    const r = await fetch(API + "/estudiantes/" + encodeURIComponent(legajo), { method: "DELETE" });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.detail || "No se pudo eliminar.");
+    await Promise.all([cargarCatalogo(), refrescarSalud()]);
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+function mostrarResumenGuardado(res) {
+  const box = $("resumen-guardado");
+  const cortada = res.estado_consulta === "cortada";
+  box.hidden = false;
+  box.className = "resumen-box" + (cortada ? " corte" : "");
+
+  const habC = (res.habilitadas_cursar || []).map(x => `<li>${esc(x.nombre)}${x.sin_oferta ? " <em>(sin oferta en el período)</em>" : ""}</li>`).join("");
+  const bloq = (res.bloqueadas || []).slice(0, 8).map(x => `<li>${esc(x.nombre)}: ${esc((x.causas || []).join(", "))}</li>`).join("");
+  const plan = (res.plan || []).map(x => `<li>#${esc(x.orden)} (${esc(x.alcance)}): <strong>${esc(x.asignatura)}</strong></li>`).join("");
+  const cap = res.capacidad ? `${res.capacidad.carga_h} h carga / ${res.capacidad.capacidad_h} h cap. (holgura ${res.capacidad.holgura_h} h)` : "No evaluada";
+  const rsk = res.riesgo_atraso?.etiqueta ? `${res.riesgo_atraso.etiqueta} (${res.riesgo_atraso.valor})` : "No determinable / no evaluado";
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div>
+        <strong>✓ ${esc(res.nombre)} (legajo ${esc(res.legajo)}) guardado y evaluado en Neo4j</strong>
+        <div style="font-size:12.5px;color:var(--ink-soft)">
+          Consulta <code>${esc(res.consulta_id)}</code> · Período ${esc(res.periodo)} · Estado: <strong>${esc(res.estado_consulta)}${res.corte_en ? " en " + esc(res.corte_en) : ""}</strong>
+          ${res.confiabilidad?.etiqueta ? ` · Confiabilidad: ${esc(res.confiabilidad.etiqueta)}` : ""}
+        </div>
+      </div>
+      <button type="button" class="btn-primario" id="btn-ir-chat">Consultar con este legajo</button>
+    </div>
+    ${res.solicitud_datos ? `<div class="alerta-inline" style="margin-top:8px">Corte: ${esc(res.solicitud_datos.motivo)}</div>` : ""}
+    <div class="resumen-grid">
+      <div class="resumen-card">
+        <h4>Habilitadas para cursar (${(res.habilitadas_cursar || []).length})</h4>
+        <ul>${habC || "<li>Ninguna en este período</li>"}</ul>
+      </div>
+      <div class="resumen-card">
+        <h4>Plan sugerido (${(res.plan || []).length}) · Riesgo: ${esc(rsk)}</h4>
+        <div style="font-size:12px;color:var(--ink-faint);margin-bottom:4px">Carga/Capacidad: ${esc(cap)}</div>
+        <ul>${plan || "<li>Sin materias recomendadas</li>"}</ul>
+      </div>
+      ${bloq ? `<div class="resumen-card" style="grid-column:1/-1"><h4>Bloqueadas (${(res.bloqueadas || []).length}, mostrando hasta 8)</h4><ul>${bloq}</ul></div>` : ""}
+    </div>`;
+
+  $("btn-ir-chat").onclick = () => {
+    $("modal-est").hidden = true;
+    preguntar(`Soy ${res.nombre}, legajo ${res.legajo}. ¿Qué materias puedo cursar, qué no puedo cursar y qué me conviene cursar?`);
+  };
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function guardarEstudiante() {
+  const aviso = $("aviso-form");
+  const legajo = $("f-legajo").value.replace(/\D/g, "");
+  const nombre = $("f-nombre").value.trim();
+  const anio_ingreso = Number($("f-ingreso").value);
+  const periodo_id = $("f-periodo").value;
+
+  if (legajo.length < 4) {
+    aviso.hidden = false; aviso.className = "alerta-inline err";
+    aviso.textContent = "Ingresá un legajo numérico de 4 a 10 dígitos."; return;
+  }
+  if (nombre.length < 2) {
+    aviso.hidden = false; aviso.className = "alerta-inline err";
+    aviso.textContent = "Ingresá el nombre y apellido del estudiante."; return;
+  }
+
+  const sinHoras = $("f-sin-horas").checked;
+  const horas = sinHoras ? null : ($("f-horas").value === "" ? null : Number($("f-horas").value));
+  const turnos = [...document.querySelectorAll('input[name="turno"]:checked')].map(c => c.value);
+  const tope = $("f-tope").value === "" ? null : Number($("f-tope").value);
+  const prom = $("f-promedio").value === "" ? null : Number($("f-promedio").value);
+  const fecha_act = $("f-al-dia").checked ? null : ($("f-fecha-act").value || null);
+
+  const materias = Object.entries(materiasForm).map(([codigo, m]) => ({
+    codigo: Number(codigo),
+    estado: m.estado,
+    nota: m.estado === "aprobada" ? Number(m.nota || 7) : null,
+    modalidad: m.estado === "aprobada" ? (m.modalidad || "examen_final") : "examen_final",
+    fecha_aprobacion: m.estado === "aprobada" ? (m.fecha_aprobacion || null) : null,
+    fecha_obtencion: m.estado === "regular" ? (m.fecha_obtencion || null) : null,
+    fecha_vencimiento: m.estado === "regular" ? (m.fecha_vencimiento || null) : null,
+    final_rendido: m.estado === "regular" ? !!m.final_rendido : false,
+  }));
+
+  const btn = $("btn-guardar-est");
+  const txtOrig = btn.textContent;
+  btn.disabled = true; btn.textContent = "Evaluando reglas M1–M4 en Neo4j…";
+  aviso.hidden = true;
+
+  try {
+    const r = await fetch(API + "/estudiantes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        legajo, nombre, anio_ingreso, periodo_id,
+        fecha_actualizacion: fecha_act,
+        horas_trabajo_semanales: horas,
+        turnos_disponibles: turnos,
+        tope_asignaturas: tope,
+        promedio_declarado: prom,
+        materias,
+        intereses: [...interesesForm],
+      }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const msg = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail || "Error al guardar");
+      throw new Error(msg);
+    }
+    await Promise.all([cargarCatalogo(), refrescarSalud()]);
+    mostrarResumenGuardado(j);
+  } catch (err) {
+    aviso.hidden = false; aviso.className = "alerta-inline err";
+    aviso.textContent = err.message;
+  } finally {
+    btn.disabled = false; btn.textContent = txtOrig;
+    validarFormularioTiempoReal();
+  }
+}
+
+$("abrir-carga").onclick = () => abrirModalEstudiante();
+$("cerrar-modal").onclick = () => { $("modal-est").hidden = true; };
+$("btn-cancelar-modal").onclick = () => { $("modal-est").hidden = true; };
+$("modal-est").addEventListener("click", e => { if (e.target === $("modal-est")) $("modal-est").hidden = true; });
+$("f-legajo").addEventListener("input", validarFormularioTiempoReal);
+$("f-ingreso").addEventListener("input", validarFormularioTiempoReal);
+$("f-sin-horas").onchange = () => { $("f-horas").disabled = $("f-sin-horas").checked; };
+$("f-al-dia").onchange = () => { $("f-fecha-act").disabled = $("f-al-dia").checked; };
+$("buscar-mat").addEventListener("input", renderMaterias);
+$("btn-limpiar-mat").onclick = () => { materiasForm = {}; renderMaterias(); };
+document.querySelectorAll("[data-hasta]").forEach(b => {
+  b.onclick = () => marcarHastaAnio(Number(b.dataset.hasta), b.dataset.est);
+});
+$("btn-guardar-est").onclick = guardarEstudiante;
+
+/* ---------- estado del backend ---------- */
+refrescarSalud();
+cargarCatalogo();
 bienvenida();
 entrada.focus();
 </script>

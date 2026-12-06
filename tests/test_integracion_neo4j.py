@@ -81,3 +81,40 @@ def test_escenario_hipotetico_9_horas(kb):
     from sita.modulos import m3
     r = m3.ejecutar(kb, "riesgo_atraso", {"legajo": "47890", "horas_hipoteticas": 9}).resultado
     assert r["riesgo_atraso"]["etiqueta"] == "alto" and abs(r["riesgo_atraso"]["valor"] - 0.664) < 0.001
+
+
+def test_ingesta_y_motor_pg2_en_neo4j(kb):
+    from sita import ingesta
+    from sita.modulos import m1, m2, m3, m4, transversal
+
+    legajo = "99901"
+    try:
+        datos = ingesta.EstudianteIn.model_validate({
+            "legajo": legajo,
+            "nombre": "Prueba Ingesta",
+            "anio_ingreso": 2024,
+            "periodo_id": "2027-2C",
+            "horas_trabajo_semanales": 15,
+            "turnos_disponibles": ["tarde", "noche"],
+            "materias": [
+                {"codigo": c, "estado": "aprobada", "nota": 8} for c in range(1, 9)
+            ] + [
+                {"codigo": 9, "estado": "regular", "fecha_obtencion": "2026-07-01", "fecha_vencimiento": "2028-07-01"},
+                {"codigo": 13, "estado": "aprobada", "nota": 7},
+                {"codigo": 14, "estado": "regular", "fecha_obtencion": "2026-12-01", "fecha_vencimiento": "2028-12-01"},
+            ],
+        })
+        res = ingesta.guardar_y_evaluar(kb, datos)
+        assert res["estado_consulta"] == "resuelta"
+        assert transversal.contexto(kb, legajo)["estado"] == "resuelta"
+        # M1: Física II (10) requiere AM1 (1) y FIS1 (3) aprobadas? No, regularidad -> está habilitada
+        d_fii = m1.ejecutar(kb, "dictamen_asignatura", {"legajo": legajo, "codigo": 10}).resultado["dictamen"]
+        assert d_fii["tipo"] == "HabilitacionCursar"
+        assert m2.ejecutar(kb, "capacidad", {"legajo": legajo}).estado == "ok"
+        assert m3.ejecutar(kb, "riesgo_atraso", {"legajo": legajo}).estado == "ok"
+        assert m4.ejecutar(kb, "plan", {"legajo": legajo}).estado == "ok"
+    finally:
+        try:
+            ingesta.eliminar_estudiante(kb, legajo)
+        except ingesta.EstudianteNoEncontradoError:
+            pass

@@ -42,6 +42,10 @@ class Catalogo:
     def desde_kb(cls, kb) -> "Catalogo":
         return cls(kb.leer("CAT_ESTUDIANTES", CAT_ESTUDIANTES), kb.leer("CAT_ASIGNATURAS", CAT_ASIGNATURAS))
 
+    def refrescar_estudiantes(self, kb) -> None:
+        estudiantes = kb.leer("CAT_ESTUDIANTES", CAT_ESTUDIANTES)
+        self.estudiantes = [{"legajo": str(e["legajo"]), "nombre": e["nombre"]} for e in estudiantes]
+
     # ------------------------------------------------------------------ estudiantes
     def resolver_estudiante(self, legajo: str | None, nombre: str | None) -> tuple[dict | None, str | None]:
         if legajo:

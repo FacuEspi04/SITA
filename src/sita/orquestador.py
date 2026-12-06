@@ -75,6 +75,13 @@ class Orquestador:
         self.sesiones: dict[str, dict] = {}
         self.trazas: "OrderedDict[str, dict]" = OrderedDict()
 
+    def refrescar_estudiante(self, legajo: str | None = None) -> None:
+        """Sincroniza el catálogo en memoria tras cargar, actualizar o eliminar un estudiante en Neo4j."""
+        self.catalogo.refrescar_estudiantes(self.kb)
+        if legajo:
+            for sid in [k for k, v in self.sesiones.items() if v.get("legajo") == legajo]:
+                self.sesiones.pop(sid, None)
+
     # ================================================================== API pública
     def procesar(self, texto: str, sesion_id: str = "local", cancelar: threading.Event | None = None) -> dict:
         """`cancelar`: evento que activa el servidor si el estudiante detiene la consulta (botón «Detener»)."""
